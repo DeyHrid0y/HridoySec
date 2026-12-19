@@ -1,0 +1,7 @@
+import SectionHeading from "@/components/SectionHeading";
+import { labs } from "@/data/site";
+import { ShieldCheck, BookOpen } from "lucide-react";
+
+export default function SecurityLabs() {
+  return <section className="page-section dark-section"><div className="wrap"><SectionHeading eyebrow="SECURITY LABS / 04" title="Learn. Test. Document." text="A responsible learning journal for web security concepts, networking foundations and safe lab exercises." /><div className="terminal-window"><div className="terminal-top"><span /><span /><span /><small>hridoy@learning-lab ~</small></div><div className="terminal-content"><p><i>$</i> whoami</p><b>cybersecurity learner</b><p><i>$</i> current_focus</p><b>web application security</b><p><i>$</i> principle</p><b className="terminal-green">learn ethically · practice safely · document clearly</b><p className="terminal-cursor">_</p></div></div><div className="lab-list">{labs.map((lab, i) => <article className="lab-card" key={lab.title}><div className="lab-count">0{i + 1}</div><div className="lab-main"><span className="eyebrow">{lab.category} · {lab.status}</span><h2>{lab.title}</h2><p>{lab.description}</p></div><BookOpen size={20} /></article>)}</div><div className="note-box"><ShieldCheck size={20} /><p><b>Ethical boundary:</b> All security testing should take place in systems you own or have explicit permission to assess. Keep private data and real credentials out of public write-ups.</p></div></div></section>;
+}
